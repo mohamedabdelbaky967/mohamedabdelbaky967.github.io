@@ -98,22 +98,28 @@
     var old = document.getElementById(SEC_ID);
     if (old) old.parentNode.removeChild(old);
     ensureStyle();
-    var anchor = document.querySelector(".pf3-services");
-    var wrap = anchor ? anchor.closest(".ds-group") : null;
-    if (wrap && wrap.parentElement && wrap.parentElement.classList.contains("pf3-reveal")) wrap = wrap.parentElement;
     var node = render(lang);
-    if (wrap && wrap.parentElement === container) container.insertBefore(node, wrap);
+    var target = anchorTarget(container);
+    if (target) container.insertBefore(node, target);
     else container.appendChild(node);
     return true;
   }
+  function anchorTarget(container) {
+    var span = document.getElementById("pf3-services");
+    if (span && span.parentElement === container) return span;
+    var group = document.querySelector(".pf3-services");
+    var wrap = group ? group.closest(".ds-group") : null;
+    if (wrap && wrap.parentElement && wrap.parentElement.classList.contains("pf3-reveal")) wrap = wrap.parentElement;
+    return wrap && wrap.parentElement === container ? wrap : null;
+  }
+
   function place() {
     var container = document.querySelector(".ds-container");
     var sec = document.getElementById(SEC_ID);
     if (!container) return;
     if (!sec) { mount(); return; }
-    var anchor = document.querySelector(".pf3-services");
-    var target = anchor ? (anchor.closest(".pf3-reveal") || anchor.closest(".ds-group") || anchor) : null;
-    if (target && target.parentElement === container && target.previousElementSibling !== sec) {
+    var target = anchorTarget(container);
+    if (target && target.previousElementSibling !== sec) {
       container.insertBefore(sec, target);
     }
   }
