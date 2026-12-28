@@ -31,7 +31,9 @@
     { src: "mora-post-01-hero.jpg", title: "Instagram · 1080×1080", ar: "بوست المقدمة — الهيدلاين الرئيسي", en: "Hero post — the brand headline" },
     { src: "mora-post-02-label.jpg", title: "Instagram · 1080×1080", ar: "بوست اللابل — كل حاجة مكتوبة على اللابل", en: "Label post — everything on the label" },
     { src: "mora-post-03-collection.jpg", title: "Instagram · 1080×1080", ar: "بوست المجموعة — أربع منتجات، روتين واحد", en: "Collection post — four products, one routine" },
-    { src: "mora-post-04-spf.jpg", title: "Facebook · 1080×1350", ar: "بوست فيسبوك — واقي الشمس", en: "Facebook post — SPF 50" }
+    { src: "mora-post-04-spf.jpg", title: "Facebook · 1080×1350", ar: "بوست فيسبوك — واقي الشمس", en: "Facebook post — SPF 50" },
+    { src: "mora-post-05-brand.jpg", title: "Facebook · 1080×1350", ar: "بوست فيسبوك — الهوية والألوان", en: "Facebook post — identity and palette" },
+    { src: "mora-post-06-story.jpg", title: "Story · 1080×1920", ar: "ستوري — Dew Cream في اليد", en: "Story — Dew Cream in hand" }
   ];
   var CSS = [
     "#mora-section .mora-sub{margin:26px 0 14px;font-size:15px;font-weight:600;color:var(--ds-ink)}",
