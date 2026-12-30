@@ -10,8 +10,7 @@
       sub2: "بوستات جاهزة للنشر",
       sub3: "الإعلان",
       filmTitle: "إعلان Mora — واقي الشمس",
-      filmDetail: "إعلان 15 ثانية: المنتج والصوت والمونتاج، جاهز للنشر.",
-      note: "براند تجريبي معمول للعرض: الهوية واللابل والتصوير والبوستات كلها من الصفر."
+      filmDetail: "إعلان 15 ثانية: المنتج والصوت والمونتاج، جاهز للنشر."
     },
     en: {
       eyebrow: "Design",
@@ -21,8 +20,7 @@
       sub2: "Ready-to-post designs",
       sub3: "The ad film",
       filmTitle: "Mora ad — SPF 50",
-      filmDetail: "A 15-second ad: the product, the sound and the edit, ready to post.",
-      note: "A self-initiated concept brand made as a design sample: identity, labels, photography and posts, all from scratch."
+      filmDetail: "A 15-second ad: the product, the sound and the edit, ready to post."
     }
   };
   var MOCKUPS = [
@@ -109,7 +107,6 @@
     sec.appendChild(posts);
     sec.appendChild(el("h3", "mora-sub", t.sub3));
     sec.appendChild(film(lang, t));
-    sec.appendChild(el("p", "ds-p pf3-note", t.note));
     return sec;
   }
   function ensureStyle() {
