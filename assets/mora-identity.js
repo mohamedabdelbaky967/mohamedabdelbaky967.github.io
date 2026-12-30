@@ -8,6 +8,9 @@
       lead: "مشروع كامل من الصفر: لوجو وألوان وخطوط، وأربع منتجات على لابل بمواصفات البراندات العالمية — قائمة المكوّنات (INCI)، رمز PAO 12M، رقم التشغيلة، والوزن الصافي — مع تصوير وبوستات جاهزة للنشر.",
       sub1: "التصوير",
       sub2: "بوستات جاهزة للنشر",
+      sub3: "الإعلان",
+      filmTitle: "إعلان Mora — واقي الشمس",
+      filmDetail: "إعلان 15 ثانية: المنتج والصوت والمونتاج، جاهز للنشر.",
       note: "براند تجريبي معمول للعرض: الهوية واللابل والتصوير والبوستات كلها من الصفر."
     },
     en: {
@@ -16,6 +19,9 @@
       lead: "A full project from scratch: logo, colours and type, and four products with labels that carry international-brand specs — INCI list, PAO 12M, batch number and net weight — plus photography and ready-to-post designs.",
       sub1: "Photography",
       sub2: "Ready-to-post designs",
+      sub3: "The ad film",
+      filmTitle: "Mora ad — SPF 50",
+      filmDetail: "A 15-second ad: the product, the sound and the edit, ready to post.",
       note: "A self-initiated concept brand made as a design sample: identity, labels, photography and posts, all from scratch."
     }
   };
@@ -42,6 +48,9 @@
     "#mora-section .mora-posts{columns:4}",
     "#mora-section .mora-posts .pf3-site-title{font-size:13px}",
     "#mora-section .mora-posts .pf3-site-detail{font-size:12.5px;line-height:1.6}",
+    "#mora-section .mora-film{max-width:340px;margin:0}",
+    "#mora-section .mora-film .pf3-site-shot{background:#000}",
+    "#mora-section .mora-film video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#000}",
     "@media (max-width:820px){#mora-section .mora-gallery{columns:2;column-gap:12px}#mora-section .mora-gallery .pf3-site{margin-bottom:12px}#mora-section .mora-posts{columns:2}}",
     "@media (max-width:340px){#mora-section .mora-gallery{columns:1}}"
   ].join("");
@@ -66,6 +75,22 @@
     art.appendChild(el("p", "pf3-site-detail", item[lang] || ""));
     return art;
   }
+  function film(lang, t) {
+    var art = el("article", "pf3-site mora-film");
+    var shot = el("div", "pf3-site-shot");
+    var v = document.createElement("video");
+    v.src = BASE + "mora-spf-ad.mp4";
+    v.poster = BASE + "mora-spf-ad.jpg";
+    v.controls = true;
+    v.playsInline = true;
+    v.preload = "metadata";
+    v.setAttribute("playsinline", "");
+    shot.appendChild(v);
+    art.appendChild(shot);
+    art.appendChild(el("h3", "pf3-site-title", t.filmTitle));
+    art.appendChild(el("p", "pf3-site-detail", t.filmDetail));
+    return art;
+  }
   function render(lang) {
     var t = COPY[lang] || COPY.ar;
     var sec = el("section", "ds-group");
@@ -82,6 +107,8 @@
     var posts = el("div", "mora-gallery mora-posts");
     POSTS.forEach(function (p) { posts.appendChild(card(p, lang)); });
     sec.appendChild(posts);
+    sec.appendChild(el("h3", "mora-sub", t.sub3));
+    sec.appendChild(film(lang, t));
     sec.appendChild(el("p", "ds-p pf3-note", t.note));
     return sec;
   }
