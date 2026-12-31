@@ -193,6 +193,7 @@
         'صفحات فيسبوك',
         'بريزنتيشنات'
       ],
+      siteBlurb: 'نموذج متجر إلكتروني كامل: أقسام ومنتجات وصفحة للبائع.',
       videosLabel: 'فيديوهات',
       videosTitle: 'فيديوهات عملتها',
       videosAria: 'فيديوهات',
@@ -212,6 +213,7 @@
         'Facebook pages',
         'Presentations'
       ],
+      siteBlurb: 'A sample online store: sections, products and a page for the seller.',
       videosLabel: 'Videos',
       videosTitle: 'Videos I made',
       videosAria: 'Videos',
@@ -228,6 +230,27 @@
   }
 
   function pf3Copy() { return PF3_COPY[pf3Lang()]; }
+
+  /* the section blurb that used to narrow the offer to pharmacies and shops */
+  function applySitesCopy() {
+    var sites = document.querySelector('.pf3-sites');
+    if (!sites) return false;
+    var host = sites.closest ? (sites.closest('section') || sites) : sites;
+    var want = pf3Copy().siteBlurb;
+    var els = host.querySelectorAll('p, span, div, small, em, figcaption');
+    var hit = false;
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.children.length) continue;
+      var t = el.textContent || '';
+      if (el.getAttribute('data-pf3-blurb') === '1' || /للصيدليات|pharmacies/i.test(t)) {
+        el.setAttribute('data-pf3-blurb', '1');
+        if (t.trim() !== want) el.textContent = want;
+        hit = true;
+      }
+    }
+    return hit;
+  }
 
   function applyLang() {
     pf3LangNow = pf3Lang();
@@ -266,6 +289,7 @@
     if (sec) sec.setAttribute('aria-label', c.videosAria);
     var ad = document.querySelector('.pf3-reel-ad span');
     if (ad) ad.textContent = c.adLabel;
+    applySitesCopy();
   }
 
   function setupHeroExtras() {
@@ -425,6 +449,7 @@
           '</div>' +
         '</div>' +
       '</div>';
+    applySitesCopy();
     return true;
   }
 
