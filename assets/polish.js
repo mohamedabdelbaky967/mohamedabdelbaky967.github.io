@@ -650,3 +650,14 @@
   setTimeout(run, 1400);
   setTimeout(run, 3000);
 })();
+
+/* the sample player is rendered inside the hero, so lift it above the page */
+(function () {
+  if (document.getElementById('pf3-featured-fix')) return;
+  var st = document.createElement('style');
+  st.id = 'pf3-featured-fix';
+  st.textContent =
+    '.pf3-hero{position:relative;z-index:2000}' +
+    '.pf3-featured{position:fixed;inset:0;z-index:10;border-radius:0;padding:16px;background:#0a080cf2}';
+  document.head.appendChild(st);
+})();
