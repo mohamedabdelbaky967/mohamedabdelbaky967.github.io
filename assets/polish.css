@@ -1432,9 +1432,11 @@ html[data-theme] .pf3-hero-id .pf3-portrait {
   .pf3-hero-copy .pf3-name {
     position: relative;
     z-index: 2;
+    max-width: calc(100% - 400px);
     font-size: clamp(44px, 5vw, 78px);
     line-height: 1.02;
     margin: 0;
+    text-wrap: balance;
   }
   .pf3-hero-copy .pf3-lead {
     display: none;
