@@ -1323,7 +1323,9 @@ html[data-theme="day"] .pf3-reels-label { color: #3f6f63; }
   justify-self: center;
   transform-origin: 50% 50%;
 }
-.pf3-hero-id .pf3-portrait-day { display: none !important; }
+.pf3-hero-id .pf3-portrait.pf3-portrait-day { display: none; }
+html[data-theme="day"] .pf3-hero-id .pf3-portrait-day { display: block !important; }
+html[data-theme="day"] .pf3-hero-id .pf3-portrait-night { display: none !important; }
 .pf3-hero-id .pf3-portrait {
   display: block;
   width: 100%;
@@ -1525,3 +1527,89 @@ html[data-theme] .pf3-hero-id .pf3-portrait {
 
 /* one statement, one short bio: the lead repeated what the kicker and bio already say */
 .pf3-hero-copy .pf3-lead { display: none !important; }
+
+/* ============================================================
+   round three: no kicker, name level with the portrait's middle,
+   a real white day mode, phone stacked on one axis
+   ============================================================ */
+
+/* 1. the kicker line above the name is gone */
+.pf3-hero-copy .pf3-eyebrow { display: none !important; }
+
+/* 2. desktop: the name shares a centre line with the portrait */
+@media (min-width: 900px) {
+  .pf3-hero-copy .pf3-name {
+    display: flex;
+    align-items: center;
+    min-height: 400px;
+    max-width: calc(100% - 400px);
+    font-size: clamp(48px, 5.8vw, 96px);
+    line-height: 1;
+    margin: 0;
+    padding: 0;
+  }
+  .pf3-hero-copy .pf3-hero-actions { margin-top: 26px; margin-inline-end: 0; }
+  .pf3-hero-copy .pf3-bio { margin-top: 30px; margin-inline-end: 0; }
+  .pf3-hero-copy .pf3-offer { margin-top: 30px; }
+}
+
+/* 3. day mode: a genuine white hero */
+html[data-theme="day"] .pf3-hero {
+  background: radial-gradient(120% 90% at 80% 6%, #ffffff, #f8f5f9 48%, #efeaf1);
+  color: #17131a;
+  box-shadow: 0 22px 56px rgba(25, 21, 25, .12);
+}
+html[data-theme="day"] .pf3-hero .pf3-glow { opacity: .45; }
+html[data-theme="day"] .pf3-hero .pf3-name { color: #17131a; }
+html[data-theme="day"] .pf3-hero .pf3-lead { color: rgba(23, 19, 26, .72); }
+html[data-theme="day"] .pf3-hero .pf3-hero-hint { color: rgba(23, 19, 26, .6); }
+html[data-theme="day"] .pf3-hero .pf3-bio { border-top-color: rgba(23, 19, 26, .14); }
+html[data-theme="day"] .pf3-hero .pf3-bio-text { color: #3a3440; }
+html[data-theme="day"] .pf3-hero .pf3-bio-label { color: #2f6a5d; }
+html[data-theme="day"] .pf3-hero .pf3-offer li {
+  color: #2c2730;
+  background: rgba(23, 19, 26, .045);
+  border-color: rgba(23, 19, 26, .13);
+}
+html[data-theme="day"] .pf3-hero .pf3-offer li::before { background: #3f8b78; }
+html[data-theme="day"] .pf3-hero .pf3-lang {
+  background: rgba(23, 19, 26, .05);
+  border-color: rgba(23, 19, 26, .13);
+}
+html[data-theme="day"] .pf3-hero .pf3-lang button { color: rgba(23, 19, 26, .7); }
+html[data-theme="day"] .pf3-hero .pf3-lang button.is-on { background: #17131a; color: #f6f1ec; }
+html[data-theme="day"] .pf3-hero .pf3-theme {
+  background: rgba(23, 19, 26, .05);
+  border-color: rgba(23, 19, 26, .14);
+  color: #17131a;
+}
+html[data-theme="day"] .pf3-hero .pf3-theme:hover { background: rgba(23, 19, 26, .1); }
+html[data-theme="day"] .pf3-hero .pf3-nav-btn {
+  background: rgba(255, 255, 255, .82);
+  border-color: rgba(23, 19, 26, .14);
+  box-shadow: 0 10px 24px rgba(25, 21, 25, .12);
+}
+html[data-theme="day"] .pf3-hero .pf3-nav-btn span { background: #17131a; }
+html[data-theme="day"] .pf3-hero .pf3-nav-btn:hover { background: #ffffff; }
+
+/* 4. phone: bigger centred portrait, everything stacked on one axis */
+@media (max-width: 899px) {
+  .pf3-hero-copy .pf3-hero-id {
+    float: none;
+    width: min(74vw, 265px);
+    margin: 0 auto 20px;
+  }
+  .pf3-hero-copy .pf3-name {
+    font-size: clamp(40px, 12vw, 56px);
+    line-height: 1.05;
+  }
+}
+
+/* day mode: no glow behind the type, no shadow on it */
+html[data-theme="day"] .pf3-hero .pf3-name { text-shadow: none; }
+html[data-theme="day"] .pf3-hero .pf3-btn-primary {
+  background: #17131a !important;
+  color: #f6f1ec !important;
+  box-shadow: 0 16px 34px -18px rgba(23, 19, 26, .75), 0 0 0 1px rgba(23, 19, 26, .9) inset;
+}
+html[data-theme="day"] .pf3-hero .pf3-btn-primary:hover { background: #2a2430; }
