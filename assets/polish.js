@@ -181,10 +181,12 @@
   var PF3_COPY = {
     ar: {
       bioLabel: 'نبذة عني',
-      bio: 'بفهم الشغل الأول، وبسلّم حاجة جاهزة تنزل على طول.',
+      bio: 'أنا محمد عبد الباقي. بعمل فيديوهات إعلانية وموشن جرافيك، وتصميمات ومواقع وبريزنتيشن.',
+      whyLabel: 'ليه تختارنا؟',
+      why: 'أفكار جديدة، تنفيذ نضيف، وتسليم في معاده.',
       offerLabel: 'الخدمات',
       services: [
-        'فيديوهات للصيدليات والمحلات',
+        'فيديوهات إعلانية',
         'فيديوهات منتجات',
         'مواقع',
         'تصميم',
@@ -198,10 +200,12 @@
     },
     en: {
       bioLabel: 'About me',
-      bio: 'I learn the business first, then hand over work that is ready to publish.',
+      bio: "I'm Mohamed Abdelbaky. I make ad videos and motion graphics, and design presentations and websites.",
+      whyLabel: 'Why choose us?',
+      why: 'New ideas, clean execution, delivered on time.',
       offerLabel: 'Services',
       services: [
-        'Videos for pharmacies and shops',
+        'Ad videos',
         'Product videos',
         'Websites',
         'Design',
@@ -227,6 +231,7 @@
 
   function applyLang() {
     pf3LangNow = pf3Lang();
+    root.setAttribute('data-pf3-lang', pf3LangNow);
     var c = pf3Copy();
     var bio = document.querySelector('.pf3-bio');
     if (bio) {
@@ -234,6 +239,13 @@
       var text = bio.querySelector('.pf3-bio-text');
       if (label) label.textContent = c.bioLabel;
       if (text) text.textContent = c.bio;
+    }
+    var why = document.querySelector('.pf3-why');
+    if (why) {
+      var wl = why.querySelector('.pf3-why-label');
+      var wt = why.querySelector('.pf3-why-text');
+      if (wl) wl.textContent = c.whyLabel;
+      if (wt) wt.textContent = c.why;
     }
     var offer = document.querySelector('.pf3-offer');
     if (offer) {
@@ -259,25 +271,41 @@
   function setupHeroExtras() {
     var copy = document.querySelector('.pf3-hero-copy');
     if (!copy) return false;
-    if (copy.querySelector('.pf3-bio')) { applyLang(); return true; }
-
     var c = pf3Copy();
-    var bio = document.createElement('div');
-    bio.className = 'pf3-bio';
-    bio.innerHTML =
-      '<p class="pf3-bio-label">' + c.bioLabel + '</p>' +
-      '<p class="pf3-bio-text">' + c.bio + '</p>';
-    copy.appendChild(bio);
 
-    var offer = document.createElement('ul');
-    offer.className = 'pf3-offer';
-    offer.setAttribute('aria-label', c.offerLabel);
-    c.services.forEach(function (t) {
-      var li = document.createElement('li');
-      li.textContent = t;
-      offer.appendChild(li);
-    });
-    copy.appendChild(offer);
+    var bio = copy.querySelector('.pf3-bio');
+    if (!bio) {
+      bio = document.createElement('div');
+      bio.className = 'pf3-bio';
+      bio.innerHTML =
+        '<p class="pf3-bio-label">' + c.bioLabel + '</p>' +
+        '<p class="pf3-bio-text">' + c.bio + '</p>';
+      copy.appendChild(bio);
+    }
+
+    if (!copy.querySelector('.pf3-why')) {
+      var why = document.createElement('div');
+      why.className = 'pf3-why';
+      why.innerHTML =
+        '<p class="pf3-why-label">' + c.whyLabel + '</p>' +
+        '<p class="pf3-why-text">' + c.why + '</p>';
+      if (bio.nextSibling) copy.insertBefore(why, bio.nextSibling);
+      else copy.appendChild(why);
+    }
+
+    if (!copy.querySelector('.pf3-offer')) {
+      var offer = document.createElement('ul');
+      offer.className = 'pf3-offer';
+      offer.setAttribute('aria-label', c.offerLabel);
+      c.services.forEach(function (t) {
+        var li = document.createElement('li');
+        li.textContent = t;
+        offer.appendChild(li);
+      });
+      copy.appendChild(offer);
+    }
+
+    applyLang();
     pf3LangNow = pf3Lang();
     return true;
   }
@@ -387,13 +415,13 @@
       '<div class="pf3-devices">' +
         '<div class="pf3-laptop">' +
           '<div class="pf3-laptop-screen">' +
-            '<img src="/assets/site-watchtime-D9z1OBzD.jpg" alt="متجر Watch Time على اللاب توب" loading="lazy" decoding="async">' +
+            '<img src="/assets/watchtime-store-laptop.jpg" alt="متجر Watch Time على اللاب توب" loading="lazy" decoding="async">' +
           '</div>' +
           '<div class="pf3-laptop-base"></div>' +
         '</div>' +
         '<div class="pf3-phone">' +
           '<div class="pf3-phone-body">' +
-            '<img src="/assets/site-watchtime-D9z1OBzD.jpg" alt="متجر Watch Time على الموبايل" loading="lazy" decoding="async">' +
+            '<img src="/assets/watchtime-store-phone.jpg" alt="متجر Watch Time على الموبايل" loading="lazy" decoding="async">' +
           '</div>' +
         '</div>' +
       '</div>';
