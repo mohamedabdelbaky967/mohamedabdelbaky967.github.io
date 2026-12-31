@@ -1,0 +1,337 @@
+/* ============================================================
+   polish layer: motion + finishing details
+   Loaded after the main stylesheet. Only adds; never removes.
+   All motion is gated behind html.pf3-motion, which the script
+   adds only when the visitor has not asked for reduced motion.
+   ============================================================ */
+
+:root {
+  --pf3-ease: cubic-bezier(.22, 1, .36, 1);
+  --pf3-ease-soft: cubic-bezier(.33, 1, .68, 1);
+}
+
+/* ---------- rhythm: more air between sections ---------- */
+.ds-container { gap: 62px; }
+.ds-page { padding-bottom: 56px; }
+@media (min-width: 900px) {
+  .ds-container { gap: 84px; }
+  .ds-page { padding-bottom: 72px; }
+}
+
+/* hairline separators sitting in the middle of each gap */
+.ds-container > section,
+.ds-container > .pf3-reveal { position: relative; }
+.ds-container > :not(:first-child):is(section, .pf3-reveal)::before {
+  content: "";
+  position: absolute;
+  inset-inline: 6%;
+  top: -34px;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(255, 255, 255, .16) 16%,
+    rgba(255, 255, 255, .16) 84%,
+    transparent);
+  pointer-events: none;
+}
+html[data-theme="day"] .ds-container > :not(:first-child):is(section, .pf3-reveal)::before {
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(25, 21, 25, .13) 16%,
+    rgba(25, 21, 25, .13) 84%,
+    transparent);
+}
+@media (min-width: 900px) {
+  .ds-container > :not(:first-child):is(section, .pf3-reveal)::before { top: -42px; }
+}
+
+/* ---------- section eyebrows get a small tick ---------- */
+.ds-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.ds-eyebrow::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: .5;
+}
+
+/* ---------- headings ---------- */
+.ds-heading {
+  text-wrap: balance;
+  margin-bottom: 20px;
+  font-size: clamp(23px, 4.8vw, 31px);
+  line-height: 1.3;
+}
+
+/* ---------- text selection + focus ---------- */
+::selection { background: rgba(159, 208, 194, .35); }
+:focus-visible { outline: 2px solid #9fd0c2; outline-offset: 3px; }
+
+/* ---------- smooth in-page jumps ---------- */
+html { scroll-behavior: smooth; }
+
+/* ============================================================
+   MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---------- hero: entrance ---------- */
+  html.pf3-motion .pf3-hero-copy > * {
+    opacity: 0;
+    translate: 0 20px;
+  }
+  html.pf3-motion .pf3-hero.is-in .pf3-hero-copy > * {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity .8s var(--pf3-ease),
+      translate .95s var(--pf3-ease);
+  }
+  html.pf3-motion .pf3-hero.is-in .pf3-hero-copy > *:nth-child(1) { transition-delay: .06s; }
+  html.pf3-motion .pf3-hero.is-in .pf3-hero-copy > *:nth-child(2) { transition-delay: .14s; }
+  html.pf3-motion .pf3-hero.is-in .pf3-hero-copy > *:nth-child(3) { transition-delay: .22s; }
+  html.pf3-motion .pf3-hero.is-in .pf3-hero-copy > *:nth-child(4) { transition-delay: .30s; }
+  html.pf3-motion .pf3-hero.is-in .pf3-hero-copy > *:nth-child(5) { transition-delay: .38s; }
+
+  html.pf3-motion .pf3-hero-top {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+  html.pf3-motion .pf3-hero.is-in .pf3-hero-top {
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity .6s ease, translate .7s var(--pf3-ease);
+    transition-delay: .05s;
+  }
+
+  html.pf3-motion .pf3-stage {
+    opacity: 0;
+    scale: .94;
+  }
+  html.pf3-motion .pf3-hero.is-in .pf3-stage {
+    opacity: 1;
+    scale: 1;
+    transition: opacity 1s ease, scale 1.15s var(--pf3-ease);
+    transition-delay: .18s;
+  }
+
+  /* ---------- portrait: presence ---------- */
+  html.pf3-motion .pf3-hero-id::before {
+    opacity: 0;
+    transition: opacity 1.4s ease .6s;
+  }
+  html.pf3-motion .pf3-hero.is-in .pf3-hero-id::before { opacity: 1; }
+
+  /* ---------- section reveals (Mora + any section without a wrapper) ---------- */
+  html.pf3-motion .pf3-fade-sec {
+    opacity: 0;
+    translate: 0 26px;
+  }
+  html.pf3-motion .pf3-fade-sec.is-in {
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity .75s ease-out, translate .85s var(--pf3-ease);
+  }
+
+  /* ---------- staggered children ---------- */
+  html.pf3-motion .pf3-item {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  html.pf3-motion .pf3-in-items .pf3-item {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity .6s var(--pf3-ease),
+      translate .75s var(--pf3-ease);
+    transition-delay: var(--pf3-d, 0ms);
+  }
+
+  /* ---------- hero floor drifts toward the viewer ---------- */
+  html.pf3-motion .pf3-floor {
+    animation: pf3-floor-drift 24s linear infinite;
+  }
+  @keyframes pf3-floor-drift {
+    from { background-position: 0 0, 0 0; }
+    to   { background-position: 0 46px, 0 0; }
+  }
+}
+
+/* ---------- reveal tuning (uses the existing .pf3-reveal) ---------- */
+.pf3-reveal {
+  transform: translate3d(0, 28px, 0) scale(.995);
+  transition: opacity .7s ease-out, transform .85s var(--pf3-ease);
+}
+
+/* ---------- portrait: frame, glow, tilt ---------- */
+.pf3-hero-id {
+  position: relative;
+  perspective: 900px;
+}
+.pf3-hero-id::before {
+  content: "";
+  position: absolute;
+  inset: -12% -10%;
+  z-index: -1;
+  border-radius: 40px;
+  background: radial-gradient(circle at 50% 42%, rgba(159, 208, 194, .26), rgba(159, 208, 194, 0) 66%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+.pf3-portrait {
+  transition: transform .55s var(--pf3-ease), box-shadow .55s var(--pf3-ease);
+  transform:
+    rotateX(calc(var(--pf3-py, 0) * -3deg))
+    rotateY(calc(var(--pf3-px, 0) * 4deg));
+  transform-style: preserve-3d;
+}
+
+/* ---------- hover life on cards ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .pf3-site-shot,
+  .pf3-pres-frame {
+    transition: translate .45s var(--pf3-ease), box-shadow .45s var(--pf3-ease);
+  }
+  .pf3-site-shot img,
+  .pf3-pres-frame video,
+  .mora-film .pf3-site-shot video {
+    transition: transform .9s var(--pf3-ease);
+  }
+  .pf3-site:hover .pf3-site-shot,
+  .pf3-pres-card:hover .pf3-pres-frame {
+    translate: 0 -4px;
+  }
+  .pf3-site:hover .pf3-site-shot img,
+  .pf3-pres-card:hover .pf3-pres-frame video {
+    transform: scale(1.045);
+  }
+  .pf3-site:hover .pf3-site-shot,
+  .pf3-pres-card:hover .pf3-pres-frame {
+    box-shadow: 0 30px 54px -30px rgba(0, 0, 0, .85), 0 0 0 1px rgba(159, 208, 194, .26);
+  }
+  html[data-theme="day"] .pf3-site:hover .pf3-site-shot,
+  html[data-theme="day"] .pf3-pres-card:hover .pf3-pres-frame {
+    box-shadow: 0 30px 50px -30px rgba(37, 31, 33, .55), 0 0 0 1px rgba(63, 111, 99, .22);
+  }
+  .pf3-reel:hover .pf3-reel-inner { translate: 0 -4px; }
+  .pf3-reel-inner { transition: transform .2s ease-out, translate .4s var(--pf3-ease); }
+
+  /* the button catches the light once as the pointer crosses it */
+  .pf3-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg,
+      transparent 34%,
+      rgba(255, 255, 255, .55) 50%,
+      transparent 66%);
+    transform: translateX(-130%);
+    pointer-events: none;
+  }
+  .pf3-btn:hover::after { animation: pf3-shine .95s var(--pf3-ease); }
+  @keyframes pf3-shine {
+    from { transform: translateX(-130%); }
+    to   { transform: translateX(130%); }
+  }
+}
+
+.pf3-btn {
+  position: relative;
+  overflow: hidden;
+}
+.pf3-btn:active { transform: translateY(0) scale(.985); }
+
+/* ---------- scroll progress ---------- */
+.pf3-progress {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  height: 2px;
+  z-index: 90;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--pf3-p, 0));
+  background: linear-gradient(90deg, #9fd0c2, #c48a76);
+  opacity: .9;
+}
+html[dir="rtl"] .pf3-progress { transform-origin: 100% 50%; }
+
+/* ---------- reduced motion: everything rests ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pf3-portrait { transform: none; }
+  .pf3-hero-id::before { opacity: 1; }
+  .pf3-progress { display: none; }
+}
+
+
+/* ---------- grain: a fine film over the dark panels ---------- */
+.pf3-hero::after,
+.pf3-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+}
+
+/* ---------- portrait: hover breath ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .pf3-hero-id:hover .pf3-portrait {
+    transform:
+      rotateX(calc(var(--pf3-py, 0) * -3deg))
+      rotateY(calc(var(--pf3-px, 0) * 4deg))
+      scale(1.015);
+    box-shadow: 0 30px 60px -26px rgba(0, 0, 0, .9), 0 0 0 1px rgba(159, 208, 194, .32) inset;
+  }
+}
+
+/* ---------- the name catches a little light ---------- */
+.pf3-name {
+  text-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+}
+
+
+/* ---------- cards catch a soft light under the pointer ---------- */
+.pf3-service-inner,
+.pf3-step {
+  position: relative;
+  overflow: hidden;
+}
+.pf3-service-inner::after,
+.pf3-step::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .35s ease;
+  background: radial-gradient(240px circle at var(--pf3-mx, 50%) var(--pf3-my, 50%),
+    rgba(159, 208, 194, .16), rgba(159, 208, 194, 0) 72%);
+}
+html[data-theme="day"] .pf3-service-inner::after,
+html[data-theme="day"] .pf3-step::after {
+  background: radial-gradient(240px circle at var(--pf3-mx, 50%) var(--pf3-my, 50%),
+    rgba(63, 111, 99, .12), rgba(63, 111, 99, 0) 72%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pf3-service:hover .pf3-service-inner::after,
+  .pf3-step:hover::after { opacity: 1; }
+}
+
+/* ---------- the primary button leans toward the pointer ---------- */
+.pf3-btn {
+  translate: var(--pf3-bx, 0) var(--pf3-by, 0);
+  transition: transform .18s ease, box-shadow .18s ease, translate .25s var(--pf3-ease);
+}
