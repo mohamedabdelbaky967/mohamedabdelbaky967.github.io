@@ -1021,8 +1021,28 @@ html[data-theme="day"] .pf3-hero-id .pf3-portrait {
   flex: 0 0 auto;
 }
 
-/* the old fan leaves section one */
-.pf3-stage { display: none !important; }
+/* the old fan leaves section one; the player it opens stays reachable */
+.pf3-stage {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 95;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  pointer-events: none;
+}
+.pf3-stage::before { content: none !important; }
+.pf3-stage > .pf3-ring,
+.pf3-stage > .pf3-stage-hint { display: none !important; }
+.pf3-stage > .pf3-featured {
+  inset: 0 !important;
+  border-radius: 0 !important;
+  padding: 20px !important;
+  pointer-events: auto;
+  z-index: 96;
+}
 @media (min-width: 900px) {
   .pf3-hero-grid {
     grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
