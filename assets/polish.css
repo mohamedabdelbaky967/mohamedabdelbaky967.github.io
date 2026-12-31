@@ -1297,3 +1297,73 @@ html[data-theme="day"] .pf3-reels-label { color: #3f6f63; }
   .pf3-phone-body { padding: 5px; border-radius: 21px; }
   .pf3-phone-body img { border-radius: 16px; }
 }
+
+/* the badge hangs on its own: no cord, no clip, just the frame and its swing */
+.pf3-hero-id::before,
+.pf3-hero-id::after { content: none !important; display: none !important; }
+.pf3-hero-id {
+  margin-top: 14px;
+  transform-origin: 50% -8px;
+}
+@media (min-width: 900px) {
+  .pf3-hero-id { margin-top: 16px; transform-origin: 50% -10px; }
+}
+
+/* the portrait stands on its own: no frame, soft edges, level with the copy */
+.pf3-hero-copy { padding-top: 0 !important; }
+.pf3-hero-id {
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin-top: 0 !important;
+  width: min(100%, 124px);
+  align-self: start;
+  justify-self: center;
+  transform-origin: 50% 50%;
+}
+.pf3-hero-id .pf3-portrait-day { display: none !important; }
+.pf3-hero-id .pf3-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 12%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+html[data-theme] .pf3-hero-id .pf3-portrait {
+  -webkit-mask-image: radial-gradient(closest-side at 50% 46%, #000 52%, rgba(0, 0, 0, .92) 68%, rgba(0, 0, 0, .45) 86%, rgba(0, 0, 0, 0) 100%);
+  mask-image: radial-gradient(closest-side at 50% 46%, #000 52%, rgba(0, 0, 0, .92) 68%, rgba(0, 0, 0, .45) 86%, rgba(0, 0, 0, 0) 100%);
+}
+@media (min-width: 900px) {
+  .pf3-hero-id {
+    width: min(100%, 300px);
+    height: 100%;
+    margin-top: 0 !important;
+    align-self: stretch;
+    justify-self: center;
+  }
+  .pf3-hero-id .pf3-portrait {
+    height: 100%;
+    aspect-ratio: auto;
+    min-height: 240px;
+    object-position: 50% 14%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.pf3-motion .pf3-hero.is-in .pf3-hero-id {
+    animation: pf3-portrait-float 18s ease-in-out infinite;
+  }
+}
+@keyframes pf3-portrait-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
