@@ -1367,3 +1367,124 @@ html[data-theme] .pf3-hero-id .pf3-portrait {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-6px); }
 }
+
+/* copy block: pulled in toward the portrait, one centred unit, comfortable measure */
+@media (min-width: 900px) {
+  .pf3-hero-grid {
+    grid-template-columns: max-content 300px;
+    justify-content: center;
+    gap: 34px;
+    align-items: center;
+  }
+  .pf3-hero-copy {
+    max-width: 34ch;
+  }
+  .pf3-hero-copy .pf3-lead {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 30ch;
+  }
+  .pf3-hero-copy .pf3-name {
+    font-size: clamp(32px, 3.4vw, 46px);
+  }
+  .pf3-about-text {
+    max-width: 50ch;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+}
+
+/* editorial hero: the portrait is set into the type block, the name runs around it */
+@media (min-width: 900px) {
+  .pf3-hero-grid {
+    display: block;
+    max-width: none;
+    margin-inline: 0;
+  }
+  .pf3-hero-copy {
+    display: block;
+    position: relative;
+    max-width: none;
+    padding-inline-start: 72px;
+  }
+  .pf3-hero-id {
+    position: absolute;
+    inset-block-start: 56px;
+    inset-inline-end: 0;
+    z-index: 0;
+    width: 400px;
+    height: 440px;
+    max-height: none;
+    margin: 0;
+    align-self: auto;
+    justify-self: auto;
+  }
+  .pf3-hero-id .pf3-portrait {
+    height: 440px;
+    aspect-ratio: auto;
+    object-position: 50% 14%;
+  }
+  .pf3-hero-copy .pf3-eyebrow {
+    margin: 0 0 12px;
+    font-size: 13px;
+    letter-spacing: .02em;
+  }
+  .pf3-hero-copy .pf3-name {
+    position: relative;
+    z-index: 2;
+    font-size: clamp(44px, 5vw, 78px);
+    line-height: 1.02;
+    margin: 0;
+  }
+  .pf3-hero-copy .pf3-lead {
+    margin-top: 18px;
+    margin-inline-end: 440px;
+    font-size: 16px;
+    line-height: 1.85;
+    max-width: 32ch;
+  }
+  .pf3-hero-copy .pf3-hero-actions {
+    margin-top: 24px;
+    margin-inline-end: 440px;
+  }
+  .pf3-hero-copy .pf3-bio {
+    margin-top: 26px;
+    margin-inline-end: 440px;
+    padding-top: 22px;
+  }
+  .pf3-hero-copy .pf3-bio-text {
+    max-width: 54ch;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  .pf3-hero-copy .pf3-offer {
+    margin-top: 54px;
+  }
+}
+
+@media (max-width: 899px) {
+  .pf3-hero-copy {
+    display: block;
+  }
+  .pf3-hero-copy .pf3-name {
+    font-size: clamp(34px, 8.6vw, 44px);
+    line-height: 1.08;
+  }
+  .pf3-hero-copy .pf3-lead {
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  .pf3-hero-id {
+    float: none;
+    display: block;
+    width: min(100%, 168px);
+    height: auto;
+    margin: 0 0 18px;
+    align-self: start;
+  }
+  .pf3-hero-id .pf3-portrait {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-position: 50% 12%;
+  }
+}
