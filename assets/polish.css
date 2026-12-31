@@ -1409,18 +1409,18 @@ html[data-theme] .pf3-hero-id .pf3-portrait {
   }
   .pf3-hero-id {
     position: absolute;
-    inset-block-start: 56px;
+    inset-block-start: 4px;
     inset-inline-end: 0;
     z-index: 0;
-    width: 400px;
-    height: 440px;
+    width: 370px;
+    height: 400px;
     max-height: none;
     margin: 0;
     align-self: auto;
     justify-self: auto;
   }
   .pf3-hero-id .pf3-portrait {
-    height: 440px;
+    height: 400px;
     aspect-ratio: auto;
     object-position: 50% 14%;
   }
@@ -1437,14 +1437,10 @@ html[data-theme] .pf3-hero-id .pf3-portrait {
     margin: 0;
   }
   .pf3-hero-copy .pf3-lead {
-    margin-top: 18px;
-    margin-inline-end: 440px;
-    font-size: 16px;
-    line-height: 1.85;
-    max-width: 32ch;
+    display: none;
   }
   .pf3-hero-copy .pf3-hero-actions {
-    margin-top: 24px;
+    margin-top: 30px;
     margin-inline-end: 440px;
   }
   .pf3-hero-copy .pf3-bio {
@@ -1458,7 +1454,7 @@ html[data-theme] .pf3-hero-id .pf3-portrait {
     line-height: 1.9;
   }
   .pf3-hero-copy .pf3-offer {
-    margin-top: 54px;
+    margin-top: 88px;
   }
 }
 
@@ -1474,6 +1470,42 @@ html[data-theme] .pf3-hero-id .pf3-portrait {
     font-size: 15px;
     line-height: 1.9;
   }
+  .pf3-hero-copy,
+  .pf3-hero-copy .pf3-eyebrow,
+  .pf3-hero-copy .pf3-name,
+  .pf3-hero-copy .pf3-bio,
+  .pf3-hero-copy .pf3-bio-label,
+  .pf3-hero-copy .pf3-bio-text {
+    text-align: center;
+  }
+  .pf3-hero-copy .pf3-hero-id {
+    margin-inline: auto;
+  }
+  .pf3-hero-copy .pf3-hero-actions {
+    justify-content: center;
+  }
+  .pf3-hero-copy .pf3-offer {
+    justify-content: center;
+    text-align: center;
+  }
+  .pf3-hero-copy .pf3-eyebrow,
+  .pf3-hero-copy .pf3-bio,
+  .pf3-hero-copy .pf3-bio-text,
+  .pf3-hero-copy .pf3-name {
+    text-wrap: balance;
+  }
+  .pf3-hero-copy .pf3-eyebrow {
+    max-width: 30ch;
+    margin-inline: auto;
+  }
+  .pf3-hero-copy .pf3-offer {
+    gap: 6px;
+  }
+  .pf3-hero-copy .pf3-offer li,
+  .pf3-hero-copy .pf3-offer .pf3-pill {
+    font-size: 12.5px;
+    padding-inline: 12px;
+  }
   .pf3-hero-id {
     float: none;
     display: block;
@@ -1488,3 +1520,6 @@ html[data-theme] .pf3-hero-id .pf3-portrait {
     object-position: 50% 12%;
   }
 }
+
+/* one statement, one short bio: the lead repeated what the kicker and bio already say */
+.pf3-hero-copy .pf3-lead { display: none !important; }
