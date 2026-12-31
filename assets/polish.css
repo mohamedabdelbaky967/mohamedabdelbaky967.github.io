@@ -1613,3 +1613,11 @@ html[data-theme="day"] .pf3-hero .pf3-btn-primary {
   box-shadow: 0 16px 34px -18px rgba(23, 19, 26, .75), 0 0 0 1px rgba(23, 19, 26, .9) inset;
 }
 html[data-theme="day"] .pf3-hero .pf3-btn-primary:hover { background: #2a2430; }
+
+/* ============================================================
+   round four: day portrait is a true cutout, so no grey halo
+   ============================================================ */
+html[data-theme="day"] .pf3-hero-id {
+  background: transparent url(/assets/hero-day-cutout.webp) 50% 14% / cover no-repeat !important;
+}
+html[data-theme="day"] .pf3-hero-id .pf3-portrait-day { visibility: hidden; }
