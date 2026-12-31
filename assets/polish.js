@@ -175,6 +175,181 @@
     });
   }
 
+
+  /* ---------- section one: the bio and the services ---------- */
+  function setupHeroExtras() {
+    var copy = document.querySelector('.pf3-hero-copy');
+    if (!copy) return false;
+    if (copy.querySelector('.pf3-bio')) return true;
+
+    var bio = document.createElement('div');
+    bio.className = 'pf3-bio';
+    bio.innerHTML =
+      '<p class="pf3-bio-label">نبذة عني</p>' +
+      '<p class="pf3-bio-text">أنا محمد، بشتغل مع صيدليات ومحلات. بفهم الشغل الأول، وبعدها بكتب وأصوّر وأظبط الفيديو أو الموقع، وبسلّم حاجة جاهزة تنزل على طول. مش بحب الشغل اللي بيبان مصنوع، فبحاول الحاجة تبان منها إن وراها حد.</p>';
+    copy.appendChild(bio);
+
+    var offer = document.createElement('ul');
+    offer.className = 'pf3-offer';
+    offer.setAttribute('aria-label', 'الخدمات');
+    [
+      'فيديوهات للصيدليات والمحلات',
+      'فيديوهات منتجات',
+      'مواقع',
+      'صفحات فيسبوك',
+      'تصميم',
+      'بريزنتيشنات'
+    ].forEach(function (t) {
+      var li = document.createElement('li');
+      li.textContent = t;
+      offer.appendChild(li);
+    });
+    copy.appendChild(offer);
+    return true;
+  }
+
+  /* ---------- the videos: their own section, running ---------- */
+  function setupReels() {
+    var host = document.querySelector('.ds-container');
+    if (!host) return false;
+    var hero = host.querySelector('.pf3-hero');
+    var ring = host.querySelector('.pf3-ring');
+    if (!hero || !ring) return false;
+    var cards = ring.querySelectorAll('.pf3-ring-card');
+    if (!cards.length) return false;
+
+    var old = host.querySelector('.pf3-reels-sec');
+    if (old && old.getAttribute('data-pf3v') === '3') return true;
+    if (old) old.remove();
+
+    var sec = document.createElement('section');
+    sec.className = 'pf3-reels-sec';
+    sec.setAttribute('data-pf3v', '3');
+    sec.setAttribute('aria-label', 'فيديوهات');
+
+    var head = document.createElement('div');
+    head.className = 'pf3-reels-head';
+    head.innerHTML = '<p class="pf3-reels-eyebrow">فيديوهات</p><h2 class="pf3-reels-title">فيديوهات عملتها</h2>';
+
+    var track = document.createElement('div');
+    track.className = 'pf3-reels-track';
+
+    function adCard() {
+      var ad = document.createElement('div');
+      ad.className = 'pf3-reel-ad';
+      ad.innerHTML = '<video src="/assets/mora-spf-ad.mp4" poster="/assets/mora-spf-ad.jpg" muted loop playsinline preload="metadata" aria-label="إعلان منتج Mora"></video><span>إعلان منتج</span>';
+      return ad;
+    }
+
+    function reelCard(i) {
+      var src = cards[i].querySelector('img');
+      var titleEl = cards[i].querySelector('.pf3-ring-title');
+      var btn = document.createElement('div');
+      btn.className = 'pf3-reel-card';
+      btn.setAttribute('role', 'button');
+      btn.setAttribute('tabindex', '0');
+      btn.setAttribute('aria-label', cards[i].getAttribute('aria-label') || 'شغّل الفيديو');
+      btn.innerHTML =
+        '<img src="' + (src ? src.getAttribute('src') : '') + '" alt="" loading="eager" decoding="sync">' +
+        '<span>' + (titleEl ? titleEl.textContent : '') + '</span>';
+      function open() { if (cards[i]) cards[i].click(); }
+      btn.addEventListener('click', open);
+      btn.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); }
+      });
+      return btn;
+    }
+
+    for (var pass = 0; pass < 2; pass++) {
+      track.appendChild(adCard());
+      for (var i = 0; i < cards.length; i++) track.appendChild(reelCard(i));
+    }
+
+    var wrap = document.createElement('div');
+    wrap.className = 'pf3-reels';
+    wrap.appendChild(track);
+    sec.appendChild(head);
+    sec.appendChild(wrap);
+    hero.parentNode.insertBefore(sec, hero.nextSibling);
+
+    var v = sec.querySelector('video');
+    if (v && 'IntersectionObserver' in window) {
+      var vo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            v.preload = 'auto';
+            var pr = v.play();
+            if (pr && pr.catch) pr.catch(function () {});
+          } else {
+            v.pause();
+          }
+        });
+      }, { threshold: 0.15 });
+      vo.observe(v);
+    }
+    return true;
+  }
+
+  /* ---------- the Watch Time card becomes a laptop and a phone ---------- */
+  function setupSiteMock() {
+    var shots = document.querySelectorAll('.pf3-sites .pf3-site-shot');
+    var target = null;
+    for (var i = 0; i < shots.length; i++) {
+      var img = shots[i].querySelector('img');
+      var src = img && img.getAttribute('src');
+      if (src && src.indexOf('site-watchtime') > -1) { target = shots[i]; break; }
+    }
+    if (!target) return false;
+    if (target.getAttribute('data-pf3-mock') === '1') return true;
+    target.setAttribute('data-pf3-mock', '1');
+    target.className += ' pf3-shot-mock';
+    var art = target.closest ? target.closest('.pf3-site') : null;
+    if (art) art.className += ' pf3-site-mock';
+    var wrap = target.closest ? target.closest('.pf3-sites') : null;
+    if (wrap) wrap.className += ' pf3-sites-mock';
+    target.innerHTML =
+      '<div class="pf3-devices">' +
+        '<div class="pf3-laptop">' +
+          '<div class="pf3-laptop-screen">' +
+            '<img src="/assets/site-watchtime-D9z1OBzD.jpg" alt="متجر Watch Time على اللاب توب" loading="lazy" decoding="async">' +
+          '</div>' +
+          '<div class="pf3-laptop-base"></div>' +
+        '</div>' +
+        '<div class="pf3-phone">' +
+          '<div class="pf3-phone-body">' +
+            '<img src="/assets/site-watchtime-D9z1OBzD.jpg" alt="متجر Watch Time على الموبايل" loading="lazy" decoding="async">' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    return true;
+  }
+
+  var bitsTries = 0;
+  var bitsTimer = 0;
+  function mountBits() {
+    var a = setupHeroExtras();
+    var b = setupReels();
+    var c = setupSiteMock();
+    if (a && b && c) { watchBits(); return; }
+    if (bitsTries++ > 90) return;
+    setTimeout(mountBits, 80);
+  }
+  function watchBits() {
+    var host = document.querySelector('.ds-container');
+    if (!host || host.getAttribute('data-pf3-bits') === '1') return;
+    host.setAttribute('data-pf3-bits', '1');
+    var guard = new MutationObserver(function () {
+      clearTimeout(bitsTimer);
+      bitsTimer = setTimeout(function () {
+        setupHeroExtras();
+        setupReels();
+        setupSiteMock();
+      }, 160);
+    });
+    guard.observe(host, { childList: true, subtree: true });
+  }
+  mountBits();
+
   function setup() {
     if (!document.querySelector('.ds-container')) return false;
     markHero();

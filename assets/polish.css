@@ -856,3 +856,423 @@ html[data-theme="day"] .pf3-portrait {
   .pf3-ring { top: 45%; }
   .pf3-ring-card { --pf3-card: 166px; }
 }
+
+/* ============================================================
+   section one: the portrait as a lanyard badge beside the name,
+   the bio and the services under it
+   ============================================================ */
+
+/* ---------- two columns: copy | badge ---------- */
+.pf3-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 106px;
+  grid-auto-rows: min-content;
+  column-gap: 14px;
+  row-gap: 0;
+  align-items: start;
+}
+.pf3-hero-copy { display: contents; }
+
+.pf3-hero-copy > .pf3-eyebrow { grid-column: 1; grid-row: 1; align-self: end; }
+.pf3-hero-copy > .pf3-name {
+  grid-column: 1;
+  grid-row: 2;
+  font-size: clamp(24px, 7.4vw, 34px);
+  line-height: 1.16;
+}
+.pf3-hero-copy > .pf3-lead { grid-column: 1 / -1; grid-row: 3; }
+.pf3-hero-copy > .pf3-hero-actions { grid-column: 1 / -1; grid-row: 4; }
+.pf3-hero-hint { display: none; }
+
+/* ---------- the badge: a card on a lanyard, hanging ---------- */
+.pf3-hero-id {
+  position: relative;
+  inset: auto;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  justify-self: center;
+  width: 106px;
+  margin: 54px 0 0;
+  padding: 6px;
+  border-radius: 11px;
+  background: linear-gradient(158deg, #fdf8ec 0%, #f1e9d8 58%, #e2d7c2 100%);
+  box-shadow:
+    0 22px 38px -24px rgba(0, 0, 0, .9),
+    0 0 0 1px rgba(0, 0, 0, .22),
+    0 1px 0 rgba(255, 255, 255, .85) inset;
+  transform-origin: 50% -46px;
+  pointer-events: none;
+  z-index: 2;
+}
+.pf3-hero-id::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -46px;
+  width: 66%;
+  height: 46px;
+  margin-left: -33%;
+  border-radius: 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 46' preserveAspectRatio='none'%3E%3Cpath d='M50 3 L4 44 M50 3 L96 44' stroke='%239fd0c2' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
+    center top / 100% 100% no-repeat;
+  filter: none;
+  opacity: 1;
+  z-index: 1;
+}
+.pf3-hero-id::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  width: 24px;
+  height: 13px;
+  margin-left: -12px;
+  border-radius: 3px;
+  background: linear-gradient(#f0ece2, #b9b2a4 52%, #8b8477);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .45), 0 0 0 1px rgba(0, 0, 0, .18);
+  opacity: 1;
+  z-index: 3;
+}
+.pf3-hero-id .pf3-portrait {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 10%;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 7px;
+  background: #ded6c8;
+  opacity: 1;
+  filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+html[data-theme="day"] .pf3-hero-id .pf3-portrait {
+  opacity: 1;
+  filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  box-shadow: none !important;
+}
+
+@keyframes pf3-badge-swing {
+  0%   { transform: rotate(-1.5deg); }
+  50%  { transform: rotate(1.5deg); }
+  100% { transform: rotate(-1.5deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pf3-hero-id { animation: pf3-badge-swing 7.5s ease-in-out infinite; }
+}
+
+/* ---------- about me + services, inside section one ---------- */
+.pf3-bio {
+  grid-column: 1 / -1;
+  grid-row: 5;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  max-width: 58ch;
+}
+.pf3-bio-label {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: .02em;
+  color: #9fd0c2;
+}
+.pf3-bio-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #e8e2ea;
+}
+
+.pf3-offer {
+  grid-column: 1 / -1;
+  grid-row: 6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pf3-offer li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  line-height: 1;
+  color: #ded8e2;
+  background: rgba(255, 255, 255, .055);
+  border: 1px solid rgba(255, 255, 255, .1);
+}
+.pf3-offer li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #9fd0c2;
+  flex: 0 0 auto;
+}
+
+/* the old fan leaves section one */
+.pf3-stage { display: none !important; }
+@media (min-width: 900px) {
+  .pf3-hero-grid {
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+    column-gap: 44px;
+  }
+  .pf3-hero-id {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    width: min(100%, 230px);
+    margin-top: 52px;
+    align-self: center;
+  }
+  .pf3-hero-copy > .pf3-eyebrow { grid-column: 1; grid-row: 1; }
+  .pf3-hero-copy > .pf3-name { grid-column: 1; grid-row: 2; font-size: clamp(40px, 3.3vw, 56px); }
+  .pf3-hero-copy > .pf3-lead { grid-column: 1; grid-row: 3; }
+  .pf3-hero-copy > .pf3-hero-actions { grid-column: 1; grid-row: 4; }
+
+  .pf3-bio { grid-column: 1 / -1; grid-row: 5; margin-top: 34px; padding-top: 24px; }
+  .pf3-bio-text { font-size: 16px; max-width: 60ch; }
+  .pf3-offer { grid-row: 6; margin-top: 20px; gap: 10px; }
+  .pf3-offer li { font-size: 13px; padding: 8px 14px; }
+}
+
+/* ============================================================
+   the videos: their own section, running
+   ============================================================ */
+.pf3-reels-sec { margin: 34px 0 6px; }
+.pf3-reels-head { margin: 0 0 14px; }
+.pf3-reels-eyebrow {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--ds-ink-2, #b9b3c6);
+}
+.pf3-reels-title {
+  margin: 0;
+  font-family: var(--ds-font-display, inherit);
+  font-size: clamp(21px, 4.4vw, 28px);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ds-ink, #fff);
+}
+.pf3-reels {
+  position: relative;
+  direction: ltr;
+  margin: 0;
+  overflow: hidden;
+}
+.pf3-reels::before,
+.pf3-reels::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 44px;
+  z-index: 3;
+  pointer-events: none;
+}
+.pf3-reels::before { left: 0; background: linear-gradient(90deg, #0b0a0e, rgba(11, 10, 14, 0)); }
+.pf3-reels::after { right: 0; background: linear-gradient(270deg, #0b0a0e, rgba(11, 10, 14, 0)); }
+html[data-theme="day"] .pf3-reels::before { background: linear-gradient(90deg, #faf8f4, rgba(250, 248, 244, 0)); }
+html[data-theme="day"] .pf3-reels::after { background: linear-gradient(270deg, #faf8f4, rgba(250, 248, 244, 0)); }
+.pf3-reels-label {
+  margin: 0 0 12px;
+  font-size: 12px;
+  letter-spacing: .02em;
+  color: #9fd0c2;
+}
+html[data-theme="day"] .pf3-reels-label { color: #3f6f63; }
+.pf3-reels-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  direction: ltr;
+  animation: pf3-reels-run 52s linear infinite;
+}
+.pf3-reels:hover .pf3-reels-track,
+.pf3-reels:focus-within .pf3-reels-track { animation-play-state: paused; }
+@keyframes pf3-reels-run {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+.pf3-reel-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: 148px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #15121a;
+  cursor: pointer;
+  box-shadow:
+    0 22px 40px -28px rgba(0, 0, 0, .9),
+    0 0 0 1px rgba(255, 255, 255, .09) inset;
+  transition: transform .35s ease;
+}
+@media (hover: hover) {
+  .pf3-reel-card:hover { transform: translateY(-3px); }
+}
+.pf3-reel-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+.pf3-reel-card span {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 22px 9px 9px;
+  font-size: 11.5px;
+  line-height: 1.2;
+  color: #fff;
+  direction: rtl;
+  text-align: right;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .82));
+}
+.pf3-reel-ad {
+  position: relative;
+  flex: 0 0 auto;
+  width: 148px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #15121a;
+  box-shadow:
+    0 22px 40px -28px rgba(0, 0, 0, .9),
+    0 0 0 1px rgba(159, 208, 194, .35) inset;
+}
+.pf3-reel-ad video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: #15121a;
+}
+.pf3-reel-ad span {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 22px 9px 9px;
+  font-size: 11.5px;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .82));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf3-reels { overflow-x: auto; }
+  .pf3-reels-track { animation: none; }
+}
+
+@media (min-width: 900px) {
+  .pf3-reels { margin: 40px 0 10px; }
+  .pf3-reels-track { gap: 18px; animation-duration: 64s; }
+  .pf3-reel-card, .pf3-reel-ad { width: 186px; }
+  .pf3-reel-card span, .pf3-reel-ad span { font-size: 12.5px; padding: 24px 11px 11px; }
+}
+
+/* ============================================================
+   the Watch Time card in "مواقع عملتها" becomes a device mockup
+   ============================================================ */
+.pf3-sites.pf3-sites-mock { grid-template-columns: minmax(0, 1fr); }
+.pf3-site.pf3-site-mock { max-width: 100%; }
+.pf3-site-shot.pf3-shot-mock {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  overflow: visible;
+}
+.pf3-devices {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 14px;
+  padding: 6px 0 4px;
+}
+.pf3-laptop {
+  flex: 1 1 100%;
+  max-width: 520px;
+  min-width: 0;
+}
+.pf3-laptop-screen {
+  position: relative;
+  padding: 7px;
+  border-radius: 11px 11px 3px 3px;
+  background: linear-gradient(160deg, #37323f, #15121a 62%);
+  box-shadow:
+    0 26px 52px -32px rgba(0, 0, 0, .92),
+    0 0 0 1px rgba(255, 255, 255, .11) inset;
+}
+.pf3-laptop-screen img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1168 / 660;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 4px;
+}
+.pf3-laptop-base {
+  height: 11px;
+  margin: 0 -5%;
+  border-radius: 0 0 13px 13px;
+  background: linear-gradient(#3d3745, #201c26 58%, #131019);
+  box-shadow:
+    0 14px 24px -16px rgba(0, 0, 0, .95),
+    0 1px 0 rgba(255, 255, 255, .14) inset;
+}
+.pf3-phone {
+  flex: 0 0 104px;
+  width: 104px;
+}
+.pf3-phone-body {
+  position: relative;
+  padding: 4px;
+  aspect-ratio: 9 / 19;
+  border-radius: 17px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #3a3442, #15121a 72%);
+  box-shadow:
+    0 24px 44px -26px rgba(0, 0, 0, .92),
+    0 0 0 1px rgba(255, 255, 255, .13) inset;
+}
+.pf3-phone-body img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0% 3%;
+  border-radius: 13px;
+}
+.pf3-phone-body::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 36%;
+  height: 5px;
+  margin-left: -18%;
+  border-radius: 6px;
+  background: #0b0910;
+  z-index: 3;
+}
+
+@media (min-width: 900px) {
+  .pf3-devices { gap: 22px; padding: 10px 0 6px; }
+  .pf3-laptop { max-width: 620px; }
+  .pf3-phone { flex: 0 0 150px; width: 150px; }
+  .pf3-phone-body { padding: 5px; border-radius: 21px; }
+  .pf3-phone-body img { border-radius: 16px; }
+}
