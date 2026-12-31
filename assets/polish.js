@@ -231,21 +231,21 @@
 
   function pf3Copy() { return PF3_COPY[pf3Lang()]; }
 
-  /* the section blurb that used to narrow the offer to pharmacies and shops */
+  /* the second blurb under the mockup repeated the lead sentence, so it goes */
   function applySitesCopy() {
     var sites = document.querySelector('.pf3-sites');
     if (!sites) return false;
     var host = sites.closest ? (sites.closest('section') || sites) : sites;
-    var want = pf3Copy().siteBlurb;
     var els = host.querySelectorAll('p, span, div, small, em, figcaption');
     var hit = false;
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
       if (el.children.length) continue;
       var t = el.textContent || '';
-      if (el.getAttribute('data-pf3-blurb') === '1' || /للصيدليات|pharmacies/i.test(t)) {
+      if (el.getAttribute('data-pf3-blurb') === '1' || /للصيدليات|pharmacies|أقسام ومنتجات وصفحة للبائع|sections, products and a page for the seller/i.test(t)) {
         el.setAttribute('data-pf3-blurb', '1');
-        if (t.trim() !== want) el.textContent = want;
+        el.hidden = true;
+        el.style.display = 'none';
         hit = true;
       }
     }
