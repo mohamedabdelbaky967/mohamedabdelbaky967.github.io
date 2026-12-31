@@ -1950,3 +1950,13 @@ html[data-theme="day"] .pf3-hero .pf3-why-text { color: #3a3440; }
   html.pf3-motion[dir="rtl"] .pf3-hero.is-in .pf3-hero-copy > .pf3-bio { animation-name: pf3-sweep-rtl; }
   html.pf3-motion[dir="rtl"] .pf3-hero.is-in .pf3-hero-copy > .pf3-why { animation-name: pf3-sweep-rtl; }
 }
+
+/* round seven: the sweep travels across the masthead's own width, not the empty column */
+@media (min-width: 900px) {
+  .pf3-hero-copy > .pf3-name {
+    width: -moz-fit-content;
+    width: fit-content;
+    margin-inline-start: 0;
+    margin-inline-end: auto;
+  }
+}
