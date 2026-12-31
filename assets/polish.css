@@ -1621,3 +1621,161 @@ html[data-theme="day"] .pf3-hero-id {
   background: transparent url(/assets/hero-day-cutout.webp) 50% 14% / cover no-repeat !important;
 }
 html[data-theme="day"] .pf3-hero-id .pf3-portrait-day { visibility: hidden; }
+
+/* ============================================================
+   round five: the why line under the about line, one true centre
+   axis on phone, the entrance assembling itself, and a laptop
+   mockup that reads as a laptop
+   ============================================================ */
+
+/* ---------- why choose us, right under the about line ---------- */
+.pf3-why {
+  grid-column: 1 / -1;
+  grid-row: 6;
+  margin-top: 20px;
+  max-width: 58ch;
+}
+.pf3-hero-copy > .pf3-offer { grid-row: 7; }
+.pf3-why-label {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: .02em;
+  color: #9fd0c2;
+}
+.pf3-why-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #e8e2ea;
+}
+html[data-theme="day"] .pf3-hero .pf3-why-label { color: #2f6a5d; }
+html[data-theme="day"] .pf3-hero .pf3-why-text { color: #3a3440; }
+
+/* ---------- phone: every block on one axis, equal margins ---------- */
+@media (max-width: 899px) {
+  .pf3-hero-grid { display: block !important; }
+  .pf3-hero-copy > * { grid-column: auto !important; grid-row: auto !important; }
+  .pf3-hero-copy .pf3-hero-id {
+    width: min(76vw, 268px);
+    margin: 0 auto 22px !important;
+  }
+  .pf3-hero-copy .pf3-name {
+    font-size: clamp(26px, 10.8vw, 44px);
+    line-height: 1.06;
+    white-space: nowrap;
+    margin: 0 auto;
+  }
+  html[data-pf3-lang="en"] .pf3-hero-copy .pf3-name {
+    font-size: clamp(24px, 9.6vw, 40px);
+    white-space: normal;
+  }
+  .pf3-hero-copy .pf3-hero-actions {
+    margin-top: 44px !important;
+    justify-content: center;
+  }
+  .pf3-hero-copy .pf3-bio {
+    margin-top: 34px;
+    padding-top: 22px;
+  }
+  .pf3-hero-copy .pf3-why { margin-top: 18px; }
+  .pf3-hero-copy .pf3-offer {
+    margin-top: 26px;
+    justify-content: center;
+  }
+}
+
+/* ---------- entrance: the page assembles itself ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.pf3-motion .pf3-hero-copy > * {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  html.pf3-motion .pf3-hero-copy > .pf3-hero-id {
+    opacity: 0;
+    translate: 0 -42px;
+  }
+  html.pf3-motion .pf3-hero.is-in .pf3-hero-copy > * {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity .72s var(--pf3-ease),
+      translate .9s var(--pf3-ease);
+  }
+  html.pf3-motion .pf3-hero.is-in .pf3-hero-copy > .pf3-hero-id {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 1s var(--pf3-ease),
+      translate 1.15s cubic-bezier(.18, .72, .28, 1);
+  }
+  html.pf3-motion .pf3-hero.is-in .pf3-hero-copy > *:nth-child(1) { transition-delay: .02s; }
+  html.pf3-motion .pf3-hero.is-in .pf3-hero-copy > *:nth-child(3) { transition-delay: .34s; }
+  html.pf3-motion .pf3-hero.is-in .pf3-hero-copy > *:nth-child(5) { transition-delay: .56s; }
+  html.pf3-motion .pf3-hero.is-in .pf3-hero-copy > *:nth-child(6) { transition-delay: .74s; }
+  html.pf3-motion .pf3-hero.is-in .pf3-hero-copy > *:nth-child(7) { transition-delay: .90s; }
+  html.pf3-motion .pf3-hero.is-in .pf3-hero-copy > *:nth-child(8) { transition-delay: 1.04s; }
+}
+
+/* ---------- Watch Time: a laptop you can read as a laptop ---------- */
+.pf3-devices { gap: 16px; padding: 4px 0 2px; }
+.pf3-laptop {
+  flex: 0 1 auto;
+  width: min(100%, 430px);
+  max-width: 430px;
+}
+.pf3-laptop-screen {
+  padding: 8px 8px 11px;
+  border-radius: 12px 12px 3px 3px;
+  background: linear-gradient(158deg, #4b4553, #241f2b 52%, #100d15);
+  box-shadow:
+    0 26px 50px -30px rgba(0, 0, 0, .95),
+    0 0 0 1px rgba(0, 0, 0, .55),
+    0 0 0 1px rgba(255, 255, 255, .14) inset;
+}
+.pf3-laptop-screen img {
+  aspect-ratio: 980 / 613;
+  object-fit: cover;
+  object-position: 50% 0;
+  border-radius: 3px;
+}
+.pf3-laptop-screen::after {
+  content: "";
+  position: absolute;
+  inset: 8px 8px 11px;
+  border-radius: 3px;
+  background: linear-gradient(118deg,
+    rgba(255, 255, 255, .12), rgba(255, 255, 255, .03) 30%, rgba(255, 255, 255, 0) 52%);
+  pointer-events: none;
+}
+.pf3-laptop-base {
+  position: relative;
+  height: 10px;
+  margin: 0 -8%;
+  border-radius: 2px 2px 11px 11px;
+  background: linear-gradient(#575160, #2b2633 46%, #14111a);
+  box-shadow:
+    0 14px 24px -16px rgba(0, 0, 0, .95),
+    0 1px 0 rgba(255, 255, 255, .16) inset;
+}
+.pf3-laptop-base::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 16%;
+  height: 4px;
+  margin-left: -8%;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(#2a2531, #191521);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .08) inset;
+}
+.pf3-phone { flex: 0 0 126px; width: 126px; }
+.pf3-phone-body img { object-position: 50% 0; }
+
+@media (min-width: 900px) {
+  .pf3-devices { gap: 22px; }
+  .pf3-laptop { width: min(100%, 470px); max-width: 470px; }
+  .pf3-phone { flex: 0 0 138px; width: 138px; }
+  .pf3-phone-body { padding: 5px; border-radius: 20px; }
+  .pf3-phone-body img { border-radius: 15px; }
+}
