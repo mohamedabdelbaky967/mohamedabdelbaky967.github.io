@@ -1931,3 +1931,22 @@ html[data-theme="day"] .pf3-hero .pf3-why-text { color: #3a3440; }
   html.pf3-motion .pf3-hero.is-in .pf3-hero-copy > .pf3-hero-actions { transition-delay: 1.3s; }
   html.pf3-motion .pf3-hero.is-in .pf3-hero-copy > .pf3-offer { transition-delay: 1.55s; }
 }
+
+/* round seven fix: the sweep must end fully opaque in both directions */
+@keyframes pf3-sweep-rtl {
+  from { -webkit-mask-position: 0% 0; mask-position: 0% 0; }
+  to   { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.pf3-motion[dir="rtl"] .pf3-hero-copy > .pf3-name,
+  html.pf3-motion[dir="rtl"] .pf3-hero-copy > .pf3-bio,
+  html.pf3-motion[dir="rtl"] .pf3-hero-copy > .pf3-why {
+    -webkit-mask-image: linear-gradient(90deg, transparent 15%, #000 45%);
+    mask-image: linear-gradient(90deg, transparent 15%, #000 45%);
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
+  }
+  html.pf3-motion[dir="rtl"] .pf3-hero.is-in .pf3-hero-copy > .pf3-name { animation-name: pf3-sweep-rtl; }
+  html.pf3-motion[dir="rtl"] .pf3-hero.is-in .pf3-hero-copy > .pf3-bio { animation-name: pf3-sweep-rtl; }
+  html.pf3-motion[dir="rtl"] .pf3-hero.is-in .pf3-hero-copy > .pf3-why { animation-name: pf3-sweep-rtl; }
+}
