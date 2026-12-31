@@ -380,7 +380,22 @@
       btn.innerHTML =
         '<img src="' + (src ? src.getAttribute('src') : '') + '" alt="" loading="eager" decoding="sync">' +
         '<span>' + (titleEl ? titleEl.textContent : '') + '</span>';
-      function open() { if (cards[i]) cards[i].click(); }
+      function open() {
+        /* the ring rotates to the tapped card first and only opens it on the
+           next tap, and the hero can re-render and detach the nodes captured
+           at setup - so re-query the live cards and keep tapping until the
+           player is up */
+        var tries = 0;
+        function attempt() {
+          if (document.querySelector('.pf3-featured')) return;
+          var live = document.querySelectorAll('.pf3-ring-card');
+          var target = live[i] || cards[i];
+          if (!target) return;
+          target.click();
+          if (++tries < 8) setTimeout(attempt, 320);
+        }
+        attempt();
+      }
       btn.addEventListener('click', open);
       btn.addEventListener('keydown', function (ev) {
         if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); }
