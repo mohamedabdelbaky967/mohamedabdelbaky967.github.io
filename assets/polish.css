@@ -908,15 +908,16 @@ html[data-theme="day"] .pf3-portrait {
 .pf3-hero-id::before {
   content: "";
   position: absolute;
-  left: 50%;
+  left: -6%;
+  right: -6%;
   top: -46px;
-  width: 66%;
+  width: auto;
   height: 46px;
-  margin-left: -33%;
+  margin-left: 0;
   border-radius: 0;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 46' preserveAspectRatio='none'%3E%3Cpath d='M50 3 L4 44 M50 3 L96 44' stroke='%239fd0c2' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
-    center top / 100% 100% no-repeat;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 46' preserveAspectRatio='none'%3E%3Cpath d='M50 2 L0 45 M50 2 L100 45' stroke='%23d3c9b6' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
+    center bottom / 100% 100% no-repeat;
   filter: none;
   opacity: 1;
   z-index: 1;
