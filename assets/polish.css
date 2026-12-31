@@ -1733,7 +1733,7 @@ html[data-theme="day"] .pf3-hero .pf3-why-text { color: #3a3440; }
     0 0 0 1px rgba(255, 255, 255, .14) inset;
 }
 .pf3-laptop-screen img {
-  aspect-ratio: 980 / 613;
+  aspect-ratio: 960 / 600;
   object-fit: cover;
   object-position: 50% 0;
   border-radius: 3px;
@@ -1778,4 +1778,71 @@ html[data-theme="day"] .pf3-hero .pf3-why-text { color: #3a3440; }
   .pf3-phone { flex: 0 0 138px; width: 138px; }
   .pf3-phone-body { padding: 5px; border-radius: 20px; }
   .pf3-phone-body img { border-radius: 15px; }
+}
+
+/* ============================================================
+   round six: the laptop sits at a three-quarter angle and reads
+   smaller, so the device frame does the work
+   ============================================================ */
+.pf3-devices {
+  perspective: 1500px;
+  perspective-origin: 58% 32%;
+}
+.pf3-laptop {
+  position: relative;
+  width: min(100%, 330px);
+  max-width: 330px;
+  transform: rotateX(6deg) rotateY(-15deg) rotateZ(-1.2deg);
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+}
+.pf3-laptop::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: -20px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, .45), rgba(0, 0, 0, 0) 72%);
+  filter: blur(7px);
+  z-index: -1;
+  pointer-events: none;
+}
+.pf3-laptop-screen {
+  box-shadow:
+    0 30px 54px -30px rgba(0, 0, 0, .95),
+    0 0 0 1px rgba(0, 0, 0, .6),
+    0 0 0 1px rgba(255, 255, 255, .16) inset;
+}
+.pf3-phone-body {
+  transform: rotateY(-13deg) rotateX(4deg) rotateZ(-1deg);
+  transform-origin: 50% 100%;
+}
+.pf3-phone::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -14px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, .4), rgba(0, 0, 0, 0) 72%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+.pf3-phone { position: relative; }
+
+@media (min-width: 900px) {
+  .pf3-laptop { width: min(100%, 360px); max-width: 360px; }
+  .pf3-phone { flex: 0 0 132px; width: 132px; }
+}
+
+/* ============================================================
+   round six: close the dead space the 400px name box left under
+   the masthead, so the actions follow the name closely in both
+   languages (the name itself stays on the portrait's centre line)
+   ============================================================ */
+@media (min-width: 900px) {
+  .pf3-hero-copy .pf3-name { margin-bottom: -72px; }
 }
