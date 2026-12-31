@@ -177,34 +177,108 @@
 
 
   /* ---------- section one: the bio and the services ---------- */
+  /* ---------- copy for the pieces added here, per language ---------- */
+  var PF3_COPY = {
+    ar: {
+      bioLabel: 'نبذة عني',
+      bio: 'أنا محمد، بصمم مواقع وصفحات فيسبوك، وبعمل الصور والفيديوهات اللي بتشتغل عليها. بفهم الشغل الأول، وبسلّم حاجة جاهزة تنزل على طول.',
+      offerLabel: 'الخدمات',
+      services: [
+        'فيديوهات للصيدليات والمحلات',
+        'فيديوهات منتجات',
+        'مواقع',
+        'صفحات فيسبوك',
+        'تصميم',
+        'بريزنتيشنات'
+      ],
+      videosLabel: 'فيديوهات',
+      videosTitle: 'فيديوهات عملتها',
+      videosAria: 'فيديوهات',
+      adLabel: 'إعلان منتج'
+    },
+    en: {
+      bioLabel: 'About me',
+      bio: 'I’m Mohamed. I design websites and Facebook pages, and make the pictures and videos that go with them. I learn the business first, then hand over work that is ready to publish.',
+      offerLabel: 'Services',
+      services: [
+        'Videos for pharmacies and shops',
+        'Product videos',
+        'Websites',
+        'Facebook pages',
+        'Design',
+        'Presentations'
+      ],
+      videosLabel: 'Videos',
+      videosTitle: 'Videos I made',
+      videosAria: 'Videos',
+      adLabel: 'Product ad'
+    }
+  };
+  var pf3LangNow = null;
+
+  function pf3Lang() {
+    var l = '';
+    try { l = localStorage.getItem('pf3-lang') || ''; } catch (e) {}
+    if (!l) l = document.documentElement.getAttribute('lang') || 'ar';
+    return l.indexOf('en') === 0 ? 'en' : 'ar';
+  }
+
+  function pf3Copy() { return PF3_COPY[pf3Lang()]; }
+
+  function applyLang() {
+    pf3LangNow = pf3Lang();
+    var c = pf3Copy();
+    var bio = document.querySelector('.pf3-bio');
+    if (bio) {
+      var label = bio.querySelector('.pf3-bio-label');
+      var text = bio.querySelector('.pf3-bio-text');
+      if (label) label.textContent = c.bioLabel;
+      if (text) text.textContent = c.bio;
+    }
+    var offer = document.querySelector('.pf3-offer');
+    if (offer) {
+      offer.setAttribute('aria-label', c.offerLabel);
+      var items = offer.querySelectorAll('li');
+      for (var i = 0; i < items.length; i++) {
+        if (c.services[i] && items[i].textContent !== c.services[i]) items[i].textContent = c.services[i];
+      }
+    }
+    var head = document.querySelector('.pf3-reels-head');
+    if (head) {
+      var eb = head.querySelector('.pf3-reels-eyebrow');
+      var ti = head.querySelector('.pf3-reels-title');
+      if (eb) eb.textContent = c.videosLabel;
+      if (ti) ti.textContent = c.videosTitle;
+    }
+    var sec = document.querySelector('.pf3-reels-sec');
+    if (sec) sec.setAttribute('aria-label', c.videosAria);
+    var ad = document.querySelector('.pf3-reel-ad span');
+    if (ad) ad.textContent = c.adLabel;
+  }
+
   function setupHeroExtras() {
     var copy = document.querySelector('.pf3-hero-copy');
     if (!copy) return false;
-    if (copy.querySelector('.pf3-bio')) return true;
+    if (copy.querySelector('.pf3-bio')) { applyLang(); return true; }
 
+    var c = pf3Copy();
     var bio = document.createElement('div');
     bio.className = 'pf3-bio';
     bio.innerHTML =
-      '<p class="pf3-bio-label">نبذة عني</p>' +
-      '<p class="pf3-bio-text">أنا محمد، بشتغل مع صيدليات ومحلات. بفهم الشغل الأول، وبعدها بكتب وأصوّر وأظبط الفيديو أو الموقع، وبسلّم حاجة جاهزة تنزل على طول. مش بحب الشغل اللي بيبان مصنوع، فبحاول الحاجة تبان منها إن وراها حد.</p>';
+      '<p class="pf3-bio-label">' + c.bioLabel + '</p>' +
+      '<p class="pf3-bio-text">' + c.bio + '</p>';
     copy.appendChild(bio);
 
     var offer = document.createElement('ul');
     offer.className = 'pf3-offer';
-    offer.setAttribute('aria-label', 'الخدمات');
-    [
-      'فيديوهات للصيدليات والمحلات',
-      'فيديوهات منتجات',
-      'مواقع',
-      'صفحات فيسبوك',
-      'تصميم',
-      'بريزنتيشنات'
-    ].forEach(function (t) {
+    offer.setAttribute('aria-label', c.offerLabel);
+    c.services.forEach(function (t) {
       var li = document.createElement('li');
       li.textContent = t;
       offer.appendChild(li);
     });
     copy.appendChild(offer);
+    pf3LangNow = pf3Lang();
     return true;
   }
 
@@ -222,14 +296,16 @@
     if (old && old.getAttribute('data-pf3v') === '3') return true;
     if (old) old.remove();
 
+    var rc0 = pf3Copy();
     var sec = document.createElement('section');
     sec.className = 'pf3-reels-sec';
     sec.setAttribute('data-pf3v', '3');
-    sec.setAttribute('aria-label', 'فيديوهات');
+    sec.setAttribute('aria-label', rc0.videosAria);
 
     var head = document.createElement('div');
     head.className = 'pf3-reels-head';
-    head.innerHTML = '<p class="pf3-reels-eyebrow">فيديوهات</p><h2 class="pf3-reels-title">فيديوهات عملتها</h2>';
+    var rc = pf3Copy();
+    head.innerHTML = '<p class="pf3-reels-eyebrow">' + rc.videosLabel + '</p><h2 class="pf3-reels-title">' + rc.videosTitle + '</h2>';
 
     var track = document.createElement('div');
     track.className = 'pf3-reels-track';
@@ -237,7 +313,7 @@
     function adCard() {
       var ad = document.createElement('div');
       ad.className = 'pf3-reel-ad';
-      ad.innerHTML = '<video src="/assets/mora-spf-ad.mp4" poster="/assets/mora-spf-ad.jpg" muted loop playsinline preload="metadata" aria-label="إعلان منتج Mora"></video><span>إعلان منتج</span>';
+      ad.innerHTML = '<video src="/assets/mora-spf-ad.mp4" poster="/assets/mora-spf-ad.jpg" muted loop playsinline preload="metadata" aria-label="Mora product ad"></video><span>' + pf3Copy().adLabel + '</span>';
       return ad;
     }
 
@@ -344,6 +420,7 @@
         setupHeroExtras();
         setupReels();
         setupSiteMock();
+        if (pf3Lang() !== pf3LangNow) applyLang();
       }, 160);
     });
     guard.observe(host, { childList: true, subtree: true });
