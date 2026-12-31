@@ -181,14 +181,14 @@
   var PF3_COPY = {
     ar: {
       bioLabel: 'نبذة عني',
-      bio: 'أنا محمد، بصمم مواقع وصفحات فيسبوك، وبعمل الصور والفيديوهات اللي بتشتغل عليها. بفهم الشغل الأول، وبسلّم حاجة جاهزة تنزل على طول.',
+      bio: 'بفهم الشغل الأول، وبسلّم حاجة جاهزة تنزل على طول.',
       offerLabel: 'الخدمات',
       services: [
         'فيديوهات للصيدليات والمحلات',
         'فيديوهات منتجات',
         'مواقع',
-        'صفحات فيسبوك',
         'تصميم',
+        'صفحات فيسبوك',
         'بريزنتيشنات'
       ],
       videosLabel: 'فيديوهات',
@@ -198,14 +198,14 @@
     },
     en: {
       bioLabel: 'About me',
-      bio: 'I’m Mohamed. I design websites and Facebook pages, and make the pictures and videos that go with them. I learn the business first, then hand over work that is ready to publish.',
+      bio: 'I learn the business first, then hand over work that is ready to publish.',
       offerLabel: 'Services',
       services: [
         'Videos for pharmacies and shops',
         'Product videos',
         'Websites',
-        'Facebook pages',
         'Design',
+        'Facebook pages',
         'Presentations'
       ],
       videosLabel: 'Videos',
